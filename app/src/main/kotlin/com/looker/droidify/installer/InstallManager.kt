@@ -156,8 +156,8 @@ class InstallManager(
         when (installerPreference.first()) {
             InstallerType.LEGACY -> LegacyInstaller(context, settingsRepository)
             InstallerType.SESSION -> SessionInstaller(context)
-            InstallerType.SHIZUKU -> ShizukuInstaller(context)
-            InstallerType.ROOT -> RootInstaller(context)
+            InstallerType.SHIZUKU -> ShizukuInstaller(context, settingsRepository.getInitial().installForAllUsers)
+            InstallerType.ROOT -> RootInstaller(context, settingsRepository.getInitial().installForAllUsers)
         }
 
     private inline fun updateState(block: MutableMap<PackageName, InstallState>.() -> Unit) {

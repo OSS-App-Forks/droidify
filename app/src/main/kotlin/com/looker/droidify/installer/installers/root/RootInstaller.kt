@@ -12,7 +12,10 @@ import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
-class RootInstaller(private val context: Context) : Installer {
+class RootInstaller(
+    private val context: Context,
+    private val installForAllUsers: Boolean = false,
+) : Installer {
 
     override suspend fun install(
         installItem: InstallItem,
@@ -20,7 +23,7 @@ class RootInstaller(private val context: Context) : Installer {
         val releaseFile = Cache.getReleaseFile(context, installItem.installFileName)
         val installCommand = INSTALL_COMMAND.format(
             releaseFile.absolutePath,
-            currentUser(),
+            if (installForAllUsers) "all" else currentUser(),
             context.packageName,
             releaseFile.length(),
         )

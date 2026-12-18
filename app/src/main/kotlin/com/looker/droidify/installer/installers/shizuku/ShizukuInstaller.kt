@@ -14,7 +14,10 @@ import java.io.BufferedReader
 import java.io.InputStream
 import kotlin.coroutines.resume
 
-class ShizukuInstaller(private val context: Context) : Installer {
+class ShizukuInstaller(
+    private val context: Context,
+    private val installForAllUsers: Boolean = false,
+) : Installer {
 
     companion object {
         private val SESSION_ID_REGEX = Regex("(?<=\\[).+?(?=])")
@@ -34,9 +37,10 @@ class ShizukuInstaller(private val context: Context) : Installer {
             if (cont.isCompleted) return@suspendCancellableCoroutine
             val installerPackage = context.packageName
             file.inputStream().use {
+                val userArg = if (installForAllUsers) "all" else "current"
                 val createCommand =
                     if (SdkCheck.isNougat) {
-                        "pm install-create --user current -i $installerPackage -S $fileSize"
+                        "pm install-create --user $userArg -i $installerPackage -S $fileSize"
                     } else {
                         "pm install-create -i $installerPackage -S $fileSize"
                     }
