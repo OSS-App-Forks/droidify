@@ -10,17 +10,18 @@ plugins {
 }
 
 android {
-    val latestVersionName = "0.7.7"
     namespace = "com.looker.droidify"
     compileSdk {
-        version = release(36)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
         applicationId = "com.looker.droidify"
         minSdk = 23
-        versionName = latestVersionName
-        versionCode = 770
+        versionName = "0.7.8"
+        versionCode = 780
 
         testInstrumentationRunner = "com.looker.droidify.TestRunner"
     }
@@ -39,13 +40,6 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = ".d"
-        }
-        all {
-            buildConfigField(
-                type = "String",
-                name = "VERSION_NAME",
-                value = "\"v$latestVersionName\"",
-            )
         }
     }
 
@@ -101,7 +95,6 @@ ksp {
 
 kotlin {
     compilerOptions {
-        freeCompilerArgs.addAll("-Xcontext-parameters")
         optIn.add("kotlin.RequiresOptIn")
     }
 }
