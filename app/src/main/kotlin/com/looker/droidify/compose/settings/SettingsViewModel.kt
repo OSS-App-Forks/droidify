@@ -151,10 +151,6 @@ class SettingsViewModel @Inject constructor(
             when (installerType) {
                 InstallerType.SHIZUKU -> handleShizukuInstaller(context, installerType)
                 InstallerType.ROOT -> handleRootInstaller(installerType)
-                InstallerType.LEGACY -> {
-                    settingsRepository.setDeleteApkOnInstall(false)
-                    settingsRepository.setInstallerType(installerType)
-                }
                 else -> settingsRepository.setInstallerType(installerType)
             }
         }
@@ -252,7 +248,8 @@ class SettingsViewModel @Inject constructor(
 
     fun importSettings(uri: Uri) {
         viewModelScope.launch {
-            settingsRepository.import(uri)
+            runCatching { settingsRepository.import(uri) }
+                .onFailure { showSnackbar(R.string.file_format_error_DESC) }
         }
     }
 
@@ -265,8 +262,9 @@ class SettingsViewModel @Inject constructor(
 
     fun importRepos(uri: Uri) {
         viewModelScope.launch {
-            val repos = repositoryExporter.import(uri)
-            Database.RepositoryAdapter.importRepos(repos)
+            runCatching { repositoryExporter.import(uri) }
+                .onSuccess { Database.RepositoryAdapter.importRepos(it) }
+                .onFailure { showSnackbar(R.string.file_format_error_DESC) }
         }
     }
 

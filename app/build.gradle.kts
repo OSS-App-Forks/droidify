@@ -20,8 +20,8 @@ android {
     defaultConfig {
         applicationId = "com.looker.droidify"
         minSdk = 23
-        versionName = "0.7.8"
-        versionCode = 780
+        versionName = "0.7.9"
+        versionCode = 790
 
         testInstrumentationRunner = "com.looker.droidify.TestRunner"
     }
@@ -127,6 +127,7 @@ dependencies {
 
     implementation(libs.jackson.core)
     implementation(libs.serialization)
+    implementation(libs.serialization.okio)
 
     implementation(libs.okhttp)
     implementation(libs.bundles.room)
