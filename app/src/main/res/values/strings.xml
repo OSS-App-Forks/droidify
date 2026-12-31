@@ -297,4 +297,6 @@
     <string name="qr_scan_failed">Failed to scan QR code</string>
     <string name="delete_apk_on_install">Delete APK on install</string>
     <string name="delete_apk_on_install_summary">Automatically delete APK files after successful installation</string>
+    <string name="install_for_all_users">Install for all users</string>
+    <string name="install_for_all_users_summary">If enabled, installs the app for all users on the device (Root/Shizuku only)</string>
 </resources>

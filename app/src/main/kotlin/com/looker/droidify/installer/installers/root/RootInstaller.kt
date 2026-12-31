@@ -11,7 +11,10 @@ import com.looker.droidify.utility.common.cache.Cache
 import com.topjohnwu.superuser.Shell
 import com.topjohnwu.superuser.ShellUtils
 
-class RootInstaller(private val context: Context) : Installer {
+class RootInstaller(
+    private val context: Context,
+    private val installForAllUsers: Boolean = false,
+) : Installer {
 
     override suspend fun install(
         installItem: InstallItem,
@@ -19,7 +22,7 @@ class RootInstaller(private val context: Context) : Installer {
         val releaseFile = Cache.getReleaseFile(context, installItem.installFileName)
         val installCommand = INSTALL_COMMAND.format(
             ShellUtils.escapedString(releaseFile.absolutePath),
-            currentUser(),
+            if (installForAllUsers) "all" else currentUser(),
             context.packageName,
             releaseFile.length(),
         )

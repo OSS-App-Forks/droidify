@@ -1,0 +1,14 @@
+Categories:
+  - App Store & Updater
+  - System
+License: GPL-3.0-or-later
+WebSite: https://droidify.eu.org/
+SourceCode: https://github.com/Droid-ify/client
+IssueTracker: https://github.com/Droid-ify/client/issues
+Changelog: https://github.com/Droid-ify/client/releases
+
+AutoName: Droid-ify
+Name: Droid-ify
+Summary: F-Droid client with Material UI
+Description: |
+  Custom fork build of Droid-ify distributed via a private F-Droid repository.

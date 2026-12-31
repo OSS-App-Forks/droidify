@@ -13,7 +13,10 @@ import java.io.BufferedReader
 import java.io.InputStream
 import kotlinx.coroutines.CancellationException
 
-class ShizukuInstaller(private val context: Context) : Installer {
+class ShizukuInstaller(
+    private val context: Context,
+    private val installForAllUsers: Boolean = false,
+) : Installer {
 
     companion object {
         private const val TAG = "ShizukuInstaller"
@@ -36,9 +39,10 @@ class ShizukuInstaller(private val context: Context) : Installer {
         }
 
         val installerPackage = context.packageName
+        val userArg = if (installForAllUsers) "all" else "current"
 
         val createCommand = if (SdkCheck.isNougat) {
-            "pm install-create --user current -i $installerPackage -S $fileSize"
+            "pm install-create --user $userArg -i $installerPackage -S $fileSize"
         } else {
             "pm install-create -i $installerPackage -S $fileSize"
         }
